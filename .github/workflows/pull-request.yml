@@ -88,7 +88,7 @@ jobs:
         with:
           workspaces: tools/websocket-mock
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('tools/websocket-mock/Cargo.lock') }}
       - name: Run cargo check
         run: cargo check
   check-dependabot:
@@ -144,7 +144,7 @@ jobs:
           shared-key: backend-test # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./test-instance/backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('test-instance/backend/Cargo.lock', 'test-instance/rust-toolchain.toml') }}
       - name: Run clippy
         id: clippy
         run: cargo clippy
@@ -194,7 +194,7 @@ jobs:
           shared-key: backend-compile # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./test-instance/backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('test-instance/backend/Cargo.lock', 'test-instance/rust-toolchain.toml') }}
       - name: Compile sandbox profile
         run: cargo build --profile sandbox
   test-infrastructure:
@@ -300,7 +300,7 @@ jobs:
           shared-key: backend-e2e # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./test-instance/backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('test-instance/backend/Cargo.lock', 'test-instance/rust-toolchain.toml') }}
       - name: Install cargo-lambda
         uses: taiki-e/install-action@v2
         with:

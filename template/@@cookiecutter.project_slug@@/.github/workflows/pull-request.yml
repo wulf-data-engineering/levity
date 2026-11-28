@@ -50,7 +50,7 @@ jobs:
           shared-key: backend-test # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('backend/Cargo.lock', 'rust-toolchain.toml') }}
       - name: Install Protoc
         uses: taiki-e/install-action@v2
         with:
@@ -100,7 +100,7 @@ jobs:
           shared-key: backend-compile # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('backend/Cargo.lock', 'rust-toolchain.toml') }}
       - name: Install Protoc
         uses: taiki-e/install-action@v2
         with:
@@ -203,7 +203,7 @@ jobs:
           shared-key: backend-e2e # Keep in sync with .github/workflows/rust-cache.yml
           workspaces: ./backend
           save-if: false
-          add-rust-environment-hash-key: false # prevent other toolchain on Github servers to poison the cache key
+          key: ${{ hashFiles('backend/Cargo.lock', 'rust-toolchain.toml') }}
       - name: Install cargo-lambda
         uses: taiki-e/install-action@v2
         with:
