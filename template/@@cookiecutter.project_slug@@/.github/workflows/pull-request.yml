@@ -209,7 +209,7 @@ jobs:
         with:
           tool: cargo-lambda
       - name: Run docker compose
-        uses: hoverkraft-tech/compose-action@v3.2.2
+        uses: hoverkraft-tech/compose-action@v3.2.3
         with:
           github-token: ${{ github.token }}
           compose-file: docker-compose.yml
