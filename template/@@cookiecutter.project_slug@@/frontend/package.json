@@ -34,7 +34,7 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^9.37.0",
-		"@inlang/paraglide-js": "^3.3.0",
+		"@inlang/paraglide-js": "^3.5.0",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.87.0",
 		"@playwright/test": "^1.65.2",
@@ -54,7 +54,7 @@
 		"@types/snappyjs": "^0.7.1",
 		"@vitest/browser": "^5.1.2",
 		"axe-playwright": "^2.2.2",
-		"bits-ui": "^2.22.0",
+		"bits-ui": "^2.23.0",
 		"clsx": "^2.1.1",
 		"dotenv": "^18.0.10",
 		"eslint": "^10.16.0",
