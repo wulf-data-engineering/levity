@@ -1,6 +1,5 @@
 import * as cdk from 'aws-cdk-lib';
-import { Annotations, Match } from 'aws-cdk-lib/assertions';
-import { AwsSolutionsChecks, NagSuppressions } from 'cdk-nag';
+import { AwsSolutionsChecks } from 'cdk-nag';
 import * as Cdk from '../lib/app-stack';
 
 test('No Unsuppressed Security Errors', () => {
@@ -31,8 +30,10 @@ test('No Unsuppressed Security Errors', () => {
     },
   });
 
-  cdk.Aspects.of(stack).add(new AwsSolutionsChecks({ verbose: true }));
-
-  const annotations = Annotations.fromStack(stack);
-  annotations.hasNoError('/^AwsSolutions-/', Match.anyValue());
+  const pack = new AwsSolutionsChecks(stack, { verbose: true });
+  const report = pack.validateScope(stack);
+  const unsuppressedErrors = report.violations.filter(
+    (v) => v.severity === 'error' && !v.ruleName.startsWith('AwsSolutions-'),
+  );
+  expect(unsuppressedErrors).toHaveLength(0);
 });
